@@ -30,13 +30,6 @@ fun formatEpochDay(epochDay: Long?): String {
 fun formatDay(epochDay: Long): String =
     LocalDate.ofEpochDay(epochDay).format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.getDefault()))
 
-fun OfficeData.projectName(id: String?): String? = projects.firstOrNull { it.id == id }?.name
-
-fun Task.isOverdue(): Boolean {
-    if (status == TaskStatus.DONE || dueDate == null) return false
-    return dueDate < LocalDate.now().toEpochDay()
-}
-
 fun todayEpochDay(): Long = LocalDate.now().toEpochDay()
 
 fun millisToEpochDay(millis: Long): Long = Instant.ofEpochMilli(millis).atZone(ZoneId.systemDefault()).toLocalDate().toEpochDay()
